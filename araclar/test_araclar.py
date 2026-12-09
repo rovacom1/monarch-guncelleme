@@ -48,6 +48,11 @@ class ResmiGazete(unittest.TestCase):
                 "<p>Avukatlık Asgari&nbsp;Ücret Tarifesi</p>").encode("windows-1254")
         self.assertEqual(rg.basliklar(html), ["Avukatlık Asgari Ücret Tarifesi", "Harçlar Kanunu Genel Tebliği"])
 
+    def test_ucret_basliklari(self):
+        html = ("<p>Asgari Ücret Tespit Komisyonu Kararı</p><p>GELİR VERGİSİ GENEL TEBLİĞİ (SERİ NO: 329)</p>"
+                ).encode("windows-1254")
+        self.assertEqual(rg.basliklar(html), ["Asgari Ücret Tespit Komisyonu Kararı", "Gelir Vergisi Genel Tebliği"])
+
     def test_ilgisiz_sayfa(self):
         self.assertEqual(rg.basliklar("<p>Gümrük Genel Tebliği</p>".encode("windows-1254")), [])
 

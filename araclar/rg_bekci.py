@@ -24,7 +24,7 @@ from pathlib import Path
 DURUM = Path(__file__).resolve().parent.parent / "durum" / "rg_bekci.json"
 ADRES = "https://www.resmigazete.gov.tr/eskiler/{y}/{a}/{y}{a}{g}{ek}.htm"
 ARANAN = ("Avukatlık Asgari Ücret Tarifesi", "Harçlar Kanunu Genel Tebliği", "Gider Avansı Tarifesi",
-          "Arabuluculuk Asgari Ücret Tarifesi")
+          "Arabuluculuk Asgari Ücret Tarifesi", "Asgari Ücret Tespit Komisyonu Kararı", "Gelir Vergisi Genel Tebliği")
 EN_COK_GUN = 14
 EN_COK_MUKERRER = 12
 GECIKME_SINIRI = 3   # bu kadar gündür fihrist okunamıyorsa iş başarısız

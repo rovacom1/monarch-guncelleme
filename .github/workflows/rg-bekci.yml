@@ -1,0 +1,33 @@
+# Tarife bekçisi: Resmi Gazete fihristinde AAÜT, Harçlar Kanunu Genel Tebliği, Gider Avansı ve Arabuluculuk
+# tarifelerini arar; bulursa iş kaydı açar. Taranan son gün durum/rg_bekci.json'da.
+name: Resmi Gazete bekçisi
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: tablolar
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s araclar
+      - run: python araclar/rg_bekci.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          git diff --quiet durum/ && exit 0
+          git config user.name "monarch-tablolar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add durum/
+          git commit -q -m "Bekçi: $(python -c "import json;print(json.load(open('durum/rg_bekci.json',encoding='utf-8'))['son'])")"
+          git pull -q --rebase && git push -q

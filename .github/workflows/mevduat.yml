@@ -1,0 +1,31 @@
+# Mevduat faizi tablosu: her ayın 5'i ile 20'si arasında günde bir Merkez Bankası'na bakar, yeni ay gelince
+# tarifeler/mevduat.json'u yazar. Denetim tutmazsa yazmaz ve iş başarısız biter (GitHub e-posta atar).
+name: Mevduat tablosu
+on:
+  schedule:
+    - cron: "17 6 5-20 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tablolar
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s araclar
+      - run: python araclar/mevduat_guncelle.py
+        env:
+          EVDS_ANAHTAR: ${{ secrets.EVDS_ANAHTAR }}
+      - name: Yayımla
+        run: |
+          git diff --quiet tarifeler/mevduat.json && exit 0
+          git config user.name "monarch-tablolar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tarifeler/mevduat.json
+          git commit -q -m "Tarife: mevduat $(python -c "import json;print(json.load(open('tarifeler/mevduat.json',encoding='utf-8'))['surum'])")"
+          git push -q

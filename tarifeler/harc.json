@@ -1,6 +1,6 @@
 {
- "surum": "2026-10-06.2",
- "beklenen_guncelleme": "2026-11-05",
+ "surum": "2026-12-09.2",
+ "beklenen_guncelleme": "2027-01-05",
  "tarife": {
   "ad": "Harç tarifesi 2026",
   "rg": "RG 31.12.2025 / 33124 (5. Mük.) — Harçlar Kanunu Genel Tebliği Seri No: 98",
@@ -41,7 +41,17 @@
   "pesin_pay": 0.25,
   "pesin_pay_olum_cismani": 0.05,
   "maktu": 732.0,
-  "not": "Peşin harç, maktu karar ve ilam harcından az olamaz (492 s.K. m.28/a; uygulama)"
+  "not": "Peşin harç, maktu karar ve ilam harcından az olamaz (492 s.K. m.28/a; uygulama)",
+  "feragat_pay": {
+   "ilk": [
+    1,
+    3
+   ],
+   "sonra": [
+    2,
+    3
+   ]
+  }
  },
  "kanun_yolu": {
   "istinaf_basvuru": 2002.0,
@@ -59,17 +69,32 @@
   "tahsil": [
    {
     "ad": "Hacizden önce ödeme",
-    "oran": 0.0455
+    "oran": 0.0455,
+    "kod": "haciz_once"
    },
    {
     "ad": "Hacizden sonra, satıştan önce",
-    "oran": 0.091
+    "oran": 0.091,
+    "kod": "haciz_sonra"
    },
    {
     "ad": "Satış yoluyla tahsil",
-    "oran": 0.1138
+    "oran": 0.1138,
+    "kod": "satis",
+    "satis": true
+   },
+   {
+    "kod": "maas",
+    "ad": "Maaş ve ücret haczinden",
+    "oran": 0.0455
    }
-  ]
+  ],
+  "vazgecme_carpani": 0.5,
+  "cezaevi": {
+   "oran": 0.02,
+   "matrah": "harca_esas",
+   "not": "Cezaevi yapı harcının matrahı harca esas tutar alındı (varsayım; 2548 m.1 \"tahsil olunan paranın %2'si\" der, UYAP dosya hesabıyla karşılaştırın)."
+  }
  },
  "gider_avansi": {
   "kaynak": "HMK Gider Avansı Tarifesi m.4 — RG 28.10.2025 / 33061",
@@ -78,5 +103,5 @@
   "tebligat_ucreti": 300.0,
   "tebligat_kaynak": "PTT tebligat ücreti (normal, 100 gr) — 01.10.2026"
  },
- "beklenen_not": "HMK gider avansı tarifesi her yıl Ekim sonu (2024: 23.10, 2025: 28.10); harçlar Aralık sonu. Gider avansı yenilenince bunu 2027-01-05 yap."
+ "beklenen_not": "HMK gider avansı tarifesi her yıl Ekim sonu (2024: 23.10, 2025: 28.10); 2026'da 09.12.2026'ya kadar Resmi Gazete'de yenisi çıkmadı, 2025 tarifesi sürüyor. Harçlar Aralık sonu."
 }
